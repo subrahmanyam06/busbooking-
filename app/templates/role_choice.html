@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Choose Role</title>
+    <style>
+        body { font-family: Arial; background:#fff; text-align:center; padding-top:70px; }
+        .btn { padding: 12px 30px; margin:10px; background:#555; color:#fff; border:none; cursor:pointer; }
+        .btn:hover { background:#333; }
+        form { display:inline-block; }
+    </style>
+</head>
+<body>
+    <h2>Select Role</h2>
+
+    <form method="POST">{% csrf_token %}
+        <button class="btn" name="role" value="user">User</button>
+        <button class="btn" name="role" value="admin">Admin</button>
+    </form>
+</body>
+</html>

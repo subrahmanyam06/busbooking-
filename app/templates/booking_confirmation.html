@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmation</title>
+</head>
+
+<body>
+
+<div>
+    <div>
+        <h1>Booking Confirmed!</h1>
+        <p>Your bus ticket has been successfully booked</p>
+    </div>
+
+    {% if error %}
+        <div>
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if booking %}
+        <div>
+            <p>Booking ID: <strong>#{{ booking.id }}</strong></p>
+        </div>
+
+        <div>
+            <h3>Trip Details</h3>
+            <p><strong>Route:</strong> {{ booking.trip.route.source }} → {{ booking.trip.route.destination }}</p>
+            <p><strong>Bus:</strong> {{ booking.trip.bus.bus_name }} ({{ booking.trip.bus.bus_number }})</p>
+            <p><strong>Date:</strong> {{ booking.trip.travel_date }}</p>
+            <p><strong>Departure Time:</strong> {{ booking.trip.departure_time }}</p>
+            <p><strong>Arrival Time:</strong> {{ booking.trip.arrival_time }}</p>
+        </div>
+
+        <div>
+            <h3>Passenger Details</h3>
+            {% if passengers %}
+                {% for passenger in passengers %}
+                    <div>
+                        <p><strong>Name:</strong> {{ passenger.name }}</p>
+                        <p><strong>Age:</strong> {{ passenger.age }}</p>
+                        <p><strong>Gender:</strong> {{ passenger.gender }}</p>
+                        <p><strong>Email:</strong> {{ passenger.email_id }}</p>
+                        <p><strong>Seat:</strong> {{ passenger.seat.seat_number }}</p>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div>
+            <p><strong>Total Passengers:</strong> {{ passengers.count }}</p>
+            <p><strong>Fare per seat:</strong> ₹{{ booking.trip.bus.fare }}</p>
+            <p><strong>Total Amount:</strong> ₹{{ booking.total_amount }}</p>
+        </div>
+
+        <div>
+            <p>Confirmation email has been sent to {{ booking.user.email }}</p>
+            <p>Booking ID: #{{ booking.id }}</p>
+        </div>
+
+        <div>
+            <a href="{% url 'search_bus' %}"><button>Book Another Ticket</button></a>
+            <a href="{% url 'landing' %}"><button>Go to Home</button></a>
+        </div>
+    {% else %}
+        <p>Booking not found</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

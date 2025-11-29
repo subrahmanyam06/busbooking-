@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Bus</title>
+    <style>
+        body { background:#fff; font-family:Arial; padding:20px; }
+        table { width:100%; border-collapse:collapse; margin-top:20px; }
+        th, td { border:1px solid #ddd; padding:8px; text-align:center; }
+        .btn { padding:6px 15px; background:#555; color:white; text-decoration:none; border:none; }
+        .btn:hover { background:#333; }
+        input { padding:7px; width:200px; margin-right:10px; }
+    </style>
+</head>
+<body>
+    <h2>Search Bus</h2>
+
+    <form method="POST">{% csrf_token %}
+        <input type="text" name="source" placeholder="Source" required>
+        <input type="text" name="destination" placeholder="Destination" required>
+        <input type="date" name="travel_date" required>
+        <button class="btn">Search</button>
+    </form>
+
+    {% if trips %}
+    <table>
+        <tr>
+            <th>Bus</th>
+            <th>Route</th>
+            <th>Date</th>
+            <th>Fare</th>
+            <th></th>
+        </tr>
+
+        {% for trip in trips %}
+        <tr>
+            <td>{{ trip.bus.bus_name }}</td>
+            <td>{{ trip.route.source }} → {{ trip.route.destination }}</td>
+            <td>{{ trip.travel_date }}</td>
+            <td>₹{{ trip.bus.fare }}</td>
+            <td>
+                <a class="btn" href="{% url 'select_trip' trip.id %}">Select</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Seats</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #fff; }
+        .seat-item {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            width: 280px;
+            background: #f9f9f9;
+        }
+        .seat-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            line-height: 60px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .seat-number.booked {
+            background: #999;
+        }
+        .seat-form {
+            margin-top: 10px;
+        }
+        .seat-form input {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            width: 95%;
+            border-radius: 4px;
+            border: 1px solid #aaa;
+        }
+        .seat-form select {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            width: 100%;
+            border-radius: 4px;
+            border: 1px solid #aaa;
+        }
+        .seat-checkbox {
+            margin-top: 10px;
+        }
+        .seat-checkbox input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .seat-checkbox label {
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn { 
+            padding: 12px 30px;
+            background: #444;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn:hover { background: #222; }
+        .error { color: red; font-weight: bold; margin: 10px 0; }
+        .success { color: green; font-weight: bold; margin: 10px 0; }
+        .trip-info { 
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .seats-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .booked-message {
+            color: #999;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Select Seats for Trip</h2>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if success %}<p class="success">{{ success }}</p>{% endif %}
+
+{% if trip %}
+    <div class="trip-info">
+        <p><strong>Route:</strong> {{ trip.route.source }} → {{ trip.route.destination }}</p>
+        <p><strong>Date:</strong> {{ trip.travel_date }}</p>
+        <p><strong>Bus:</strong> {{ trip.bus.bus_name }}</p>
+        <p><strong>Fare per seat:</strong> ₹{{ trip.bus.fare }}</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h3>Available Seats</h3>
+
+        <div class="seats-wrapper">
+            {% if seats %}
+                {% for seat in seats %}
+                    <div class="seat-item">
+                        <div class="seat-number {% if seat.is_selected %}booked{% endif %}">
+                            {{ seat.seat_number }}
+                        </div>
+
+                        {% if not seat.is_selected %}
+                            <div class="seat-checkbox">
+                                <input type="checkbox" 
+                                       name="seats" 
+                                       id="seat_{{ seat.seat_number }}"
+                                       value="{{ seat.seat_number }}">
+                                <label for="seat_{{ seat.seat_number }}">Select</label>
+                            </div>
+
+                            <div class="seat-form">
+                                <input type="text" name="name_{{ seat.seat_number }}" placeholder="Name">
+                                <input type="number" name="age_{{ seat.seat_number }}" placeholder="Age">
+                                <select name="gender_{{ seat.seat_number }}">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <input type="email" name="email_{{ seat.seat_number }}" placeholder="Email">
+                            </div>
+                        {% else %}
+                            <div class="booked-message">Booked</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No seats available for this trip.</p>
+            {% endif %}
+        </div>
+
+        <button class="btn" type="submit">Confirm Booking</button>
+    </form>
+
+{% else %}
+    <p class="error">Trip not found.</p>
+{% endif %}
+
+</body>
+</html>

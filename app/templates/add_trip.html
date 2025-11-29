@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Trip</title>
+    <style>
+        body { background:#fff; font-family:Arial; padding:40px; }
+        .box { width:350px; margin:auto; }
+        .btn { padding:10px 25px; background:#555; color:white; border:none; cursor:pointer; }
+        .btn:hover { background:#333; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Add Trip</h2>
+    <form method="POST">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn">Add Trip</button>
+    </form>
+</div>
+</body>
+</html>

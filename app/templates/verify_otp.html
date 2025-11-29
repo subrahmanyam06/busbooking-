@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify OTP</title>
+    <style>
+        body { background:#fff; font-family:Arial; padding:40px; }
+        .box { width:350px; margin:auto; border:1px solid #ccc; padding:20px; border-radius:8px; }
+        .btn { padding:10px 25px; background:#555; color:white; border:none; cursor:pointer; border-radius:4px; }
+        .btn:hover { background:#333; }
+        input { width:100%; padding:8px; margin-bottom:10px; border:1px solid #ccc; border-radius:4px; }
+        .error { color:red; }
+        .success { color:green; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Verify OTP</h2>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if success %}<p class="success">{{ success }}</p>{% endif %}
+
+    <form method="POST">{% csrf_token %}
+        <input type="number" name="otp" placeholder="Enter OTP" required>
+        <button class="btn" type="submit">Verify OTP</button>
+    </form>
+</div>
+</body>
+</html>
