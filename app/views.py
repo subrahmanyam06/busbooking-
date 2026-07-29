@@ -98,6 +98,12 @@ def verify_otp(request):
     if not uname or not pwd:
         return redirect("register_user")
 
+    try:
+        temp_user = NewUser.objects.get(username=uname)
+        context["demo_otp"] = temp_user.otp
+    except NewUser.DoesNotExist:
+        context["error"] = "OTP expired. Register again."
+
     if request.method == "POST":
         entered_otp = request.POST.get("otp")
         try:
