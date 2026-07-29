@@ -1,20 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Choose Role</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Portal - Bus Booking System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial; background:#fff; text-align:center; padding-top:70px; }
-        .btn { padding: 12px 30px; margin:10px; background:#555; color:#fff; border:none; cursor:pointer; }
-        .btn:hover { background:#333; }
-        form { display:inline-block; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a, #020617);
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 48px 40px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p.subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        .role-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 20px 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: #f8fafc;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-user {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(79, 70, 229, 0.2) 100%);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+        .btn-user:hover {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            border-color: #6366f1;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+        .btn-admin {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.2) 0%, rgba(219, 39, 119, 0.2) 100%);
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+        .btn-admin:hover {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            border-color: #ec4899;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px -5px rgba(236, 72, 153, 0.4);
+        }
+        form { width: 100%; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
-    <h2>Select Role</h2>
+    <div class="container">
+        <h2>Select Portal</h2>
+        <p class="subtitle">Choose your access role to proceed</p>
 
-    <form method="POST">{% csrf_token %}
-        <button class="btn" name="role" value="user">User</button>
-        <button class="btn" name="role" value="admin">Admin</button>
-    </form>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="role-grid">
+                <button class="btn btn-user" name="role" value="user">
+                    <span>🚌 Passenger Portal</span>
+                    <span>&rarr;</span>
+                </button>
+                <button class="btn btn-admin" name="role" value="admin">
+                    <span>⚙️ Administrator Portal</span>
+                    <span>&rarr;</span>
+                </button>
+            </div>
+        </form>
+    </div>
 </body>
 </html>
+

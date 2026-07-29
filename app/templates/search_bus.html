@@ -1,48 +1,225 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Search Bus</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Buses - Bus Booking System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { background:#fff; font-family:Arial; padding:20px; }
-        table { width:100%; border-collapse:collapse; margin-top:20px; }
-        th, td { border:1px solid #ddd; padding:8px; text-align:center; }
-        .btn { padding:6px 15px; background:#555; color:white; text-decoration:none; border:none; }
-        .btn:hover { background:#333; }
-        input { padding:7px; width:200px; margin-right:10px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a, #020617);
+            color: #f8fafc;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .wrapper {
+            max-width: 1000px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-out;
+        }
+        .header {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        p.subtitle {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+        .search-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            align-items: end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+        }
+        .btn-search {
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.4);
+            height: 48px;
+        }
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px -4px rgba(99, 102, 241, 0.6);
+        }
+        .table-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            padding: 16px;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        td {
+            padding: 18px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 15px;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .bus-name {
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .route-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .fare-amount {
+            font-weight: 800;
+            color: #4ade80;
+            font-size: 17px;
+        }
+        .btn-select {
+            padding: 8px 18px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-block;
+            transition: all 0.25s;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .btn-select:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.5);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
-    <h2>Search Bus</h2>
+    <div class="wrapper">
+        <div class="header">
+            <h2>Find Your Bus</h2>
+            <p class="subtitle">Search available routes and schedules for your journey</p>
+        </div>
 
-    <form method="POST">{% csrf_token %}
-        <input type="text" name="source" placeholder="Source" required>
-        <input type="text" name="destination" placeholder="Destination" required>
-        <input type="date" name="travel_date" required>
-        <button class="btn">Search</button>
-    </form>
+        <div class="search-card">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>From (Source)</label>
+                    <input type="text" name="source" placeholder="e.g. Hyderabad" required>
+                </div>
+                <div class="form-group">
+                    <label>To (Destination)</label>
+                    <input type="text" name="destination" placeholder="e.g. Bangalore" required>
+                </div>
+                <div class="form-group">
+                    <label>Travel Date</label>
+                    <input type="date" name="travel_date" required>
+                </div>
+                <button class="btn-search" type="submit">Search Buses &rarr;</button>
+            </form>
+        </div>
 
-    {% if trips %}
-    <table>
-        <tr>
-            <th>Bus</th>
-            <th>Route</th>
-            <th>Date</th>
-            <th>Fare</th>
-            <th></th>
-        </tr>
-
-        {% for trip in trips %}
-        <tr>
-            <td>{{ trip.bus.bus_name }}</td>
-            <td>{{ trip.route.source }} → {{ trip.route.destination }}</td>
-            <td>{{ trip.travel_date }}</td>
-            <td>₹{{ trip.bus.fare }}</td>
-            <td>
-                <a class="btn" href="{% url 'select_trip' trip.id %}">Select</a>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
-    {% endif %}
+        {% if trips %}
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bus Service</th>
+                        <th>Route</th>
+                        <th>Travel Date</th>
+                        <th>Fare</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trip in trips %}
+                    <tr>
+                        <td class="bus-name">🚌 {{ trip.bus.bus_name }}</td>
+                        <td><span class="route-badge">{{ trip.route.source }} &rarr; {{ trip.route.destination }}</span></td>
+                        <td>{{ trip.travel_date }}</td>
+                        <td class="fare-amount">₹{{ trip.bus.fare }}</td>
+                        <td>
+                            <a class="btn-select" href="{% url 'select_trip' trip.id %}">Select Seats</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
 </body>
 </html>
+

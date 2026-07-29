@@ -1,162 +1,288 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Select Seats</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats - Bus Booking System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial; padding: 20px; background: #fff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a, #020617);
+            color: #f8fafc;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .wrapper {
+            max-width: 1050px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-out;
+        }
+        h2 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+        }
+        .error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        .success {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        .trip-info {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 32px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+        .info-card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .info-card label {
+            display: block;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .info-card span {
+            font-size: 17px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+        }
+        .seats-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
         .seat-item {
-            display: inline-block;
-            margin: 10px;
-            padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            width: 280px;
-            background: #f9f9f9;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .seat-item:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+        .seat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
         }
         .seat-number {
-            display: inline-block;
-            width: 60px;
-            height: 60px;
-            background: #4CAF50;
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
-            text-align: center;
-            line-height: 60px;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 24px;
-            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: 0 6px 15px -3px rgba(16, 185, 129, 0.4);
         }
         .seat-number.booked {
-            background: #999;
-        }
-        .seat-form {
-            margin-top: 10px;
-        }
-        .seat-form input {
-            display: block;
-            margin: 8px 0;
-            padding: 8px;
-            width: 95%;
-            border-radius: 4px;
-            border: 1px solid #aaa;
-        }
-        .seat-form select {
-            display: block;
-            margin: 8px 0;
-            padding: 8px;
-            width: 100%;
-            border-radius: 4px;
-            border: 1px solid #aaa;
+            background: linear-gradient(135deg, #475569 0%, #334155 100%);
+            color: #94a3b8;
+            box-shadow: none;
         }
         .seat-checkbox {
-            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.15);
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
         }
         .seat-checkbox input {
             width: 18px;
             height: 18px;
+            accent-color: #6366f1;
             cursor: pointer;
-            margin-right: 10px;
         }
         .seat-checkbox label {
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 14px;
+            color: #818cf8;
         }
-        .btn { 
-            padding: 12px 30px;
-            background: #444;
-            color: white;
-            border: none;
-            cursor: pointer;
-            margin-top: 20px;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-        .btn:hover { background: #222; }
-        .error { color: red; font-weight: bold; margin: 10px 0; }
-        .success { color: green; font-weight: bold; margin: 10px 0; }
-        .trip-info { 
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f0f0f0;
-            border-radius: 5px;
-        }
-        .seats-wrapper {
+        .seat-form {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             gap: 10px;
         }
-        .booked-message {
-            color: #999;
-            font-weight: bold;
-            margin-top: 10px;
+        .seat-form input, .seat-form select {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .seat-form input:focus, .seat-form select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        .booked-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .btn-confirm {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.6);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-
 <body>
+    <div class="wrapper">
+        <h2>Select Seats & Passenger Info</h2>
 
-<h2>Select Seats for Trip</h2>
+        {% if error %}<p class="error">⚠️ {{ error }}</p>{% endif %}
+        {% if success %}<p class="success">✅ {{ success }}</p>{% endif %}
 
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
-{% if success %}<p class="success">{{ success }}</p>{% endif %}
+        {% if trip %}
+            <div class="trip-info">
+                <div class="info-card">
+                    <label>Route</label>
+                    <span>{{ trip.route.source }} &rarr; {{ trip.route.destination }}</span>
+                </div>
+                <div class="info-card">
+                    <label>Travel Date</label>
+                    <span>{{ trip.travel_date }}</span>
+                </div>
+                <div class="info-card">
+                    <label>Bus Service</label>
+                    <span>🚌 {{ trip.bus.bus_name }}</span>
+                </div>
+                <div class="info-card">
+                    <label>Fare Per Seat</label>
+                    <span style="color: #4ade80;">₹{{ trip.bus.fare }}</span>
+                </div>
+            </div>
 
-{% if trip %}
-    <div class="trip-info">
-        <p><strong>Route:</strong> {{ trip.route.source }} → {{ trip.route.destination }}</p>
-        <p><strong>Date:</strong> {{ trip.travel_date }}</p>
-        <p><strong>Bus:</strong> {{ trip.bus.bus_name }}</p>
-        <p><strong>Fare per seat:</strong> ₹{{ trip.bus.fare }}</p>
+            <form method="POST">
+                {% csrf_token %}
+
+                <h3 class="section-title">Bus Seat Map</h3>
+
+                <div class="seats-wrapper">
+                    {% if seats %}
+                        {% for seat in seats %}
+                            <div class="seat-item">
+                                <div class="seat-header">
+                                    <div class="seat-number {% if seat.is_selected %}booked{% endif %}">
+                                        {{ seat.seat_number }}
+                                    </div>
+
+                                    {% if not seat.is_selected %}
+                                        <div class="seat-checkbox">
+                                            <input type="checkbox" 
+                                                   name="seats" 
+                                                   id="seat_{{ seat.seat_number }}"
+                                                   value="{{ seat.seat_number }}">
+                                            <label for="seat_{{ seat.seat_number }}">Select</label>
+                                        </div>
+                                    {% else %}
+                                        <span class="booked-badge">🔒 Reserved</span>
+                                    {% endif %}
+                                </div>
+
+                                {% if not seat.is_selected %}
+                                    <div class="seat-form">
+                                        <input type="text" name="name_{{ seat.seat_number }}" placeholder="Passenger Name">
+                                        <input type="number" name="age_{{ seat.seat_number }}" placeholder="Age">
+                                        <select name="gender_{{ seat.seat_number }}">
+                                            <option value="">Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <input type="email" name="email_{{ seat.seat_number }}" placeholder="Email Address">
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p style="color: #94a3b8;">No seats available for this trip.</p>
+                    {% endif %}
+                </div>
+
+                <button class="btn-confirm" type="submit">Confirm & Book Selected Seats &rarr;</button>
+            </form>
+        {% else %}
+            <p class="error">Trip not found.</p>
+        {% endif %}
     </div>
-
-    <form method="POST">
-        {% csrf_token %}
-
-        <h3>Available Seats</h3>
-
-        <div class="seats-wrapper">
-            {% if seats %}
-                {% for seat in seats %}
-                    <div class="seat-item">
-                        <div class="seat-number {% if seat.is_selected %}booked{% endif %}">
-                            {{ seat.seat_number }}
-                        </div>
-
-                        {% if not seat.is_selected %}
-                            <div class="seat-checkbox">
-                                <input type="checkbox" 
-                                       name="seats" 
-                                       id="seat_{{ seat.seat_number }}"
-                                       value="{{ seat.seat_number }}">
-                                <label for="seat_{{ seat.seat_number }}">Select</label>
-                            </div>
-
-                            <div class="seat-form">
-                                <input type="text" name="name_{{ seat.seat_number }}" placeholder="Name">
-                                <input type="number" name="age_{{ seat.seat_number }}" placeholder="Age">
-                                <select name="gender_{{ seat.seat_number }}">
-                                    <option value="">Select Gender</option>
-                                    <option value="Male">Male</option>
-                                    <option value="Female">Female</option>
-                                    <option value="Other">Other</option>
-                                </select>
-                                <input type="email" name="email_{{ seat.seat_number }}" placeholder="Email">
-                            </div>
-                        {% else %}
-                            <div class="booked-message">Booked</div>
-                        {% endif %}
-                    </div>
-                {% endfor %}
-            {% else %}
-                <p>No seats available for this trip.</p>
-            {% endif %}
-        </div>
-
-        <button class="btn" type="submit">Confirm Booking</button>
-    </form>
-
-{% else %}
-    <p class="error">Trip not found.</p>
-{% endif %}
-
 </body>
 </html>
+
