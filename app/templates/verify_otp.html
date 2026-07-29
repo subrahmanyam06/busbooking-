@@ -141,7 +141,6 @@
         <p class="subtitle">Enter the 4-digit code sent to your email</p>
         {% if error %}<p class="error">{{ error }}</p>{% endif %}
         {% if success %}<p class="success">{{ success }}</p>{% endif %}
-        {% if demo_otp %}<p class="success">🔑 Your OTP code: <strong>{{ demo_otp }}</strong></p>{% endif %}
 
         <form method="POST">
             {% csrf_token %}
