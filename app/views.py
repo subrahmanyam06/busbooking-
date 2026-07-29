@@ -16,7 +16,7 @@ load_dotenv()  # load variables from .env
 def send_email(subject, message, to_email):
     try:
         sender = os.environ.get("sender") or "busbookproject@gmail.com"
-        password = os.environ.get("password") or "lakxmiouulafmbbg"
+        password = os.environ.get("password") or "lvhqivgdkgqloxlz"
         password = password.replace(" ", "")
 
         server = smtplib.SMTP('smtp.gmail.com', 587)
