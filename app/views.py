@@ -15,8 +15,9 @@ load_dotenv()  # load variables from .env
 
 def send_email(subject, message, to_email):
     try:
-        sender = os.environ.get("sender")
-        password = os.environ.get("password")
+        sender = os.environ.get("sender") or "busbookproject@gmail.com"
+        password = os.environ.get("password") or "lakxmiouulafmbbg"
+        password = password.replace(" ", "")
 
         server = smtplib.SMTP('smtp.gmail.com', 587)
         server.starttls()
@@ -33,6 +34,7 @@ def send_email(subject, message, to_email):
         print(f"Email sent to {to_email}")
     except Exception as e:
         print(f"Email sending failed: {str(e)}")
+
 
 
 def landing(request):
