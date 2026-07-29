@@ -9,64 +9,93 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
         body {
             min-height: 100vh;
-            background: radial-gradient(circle at top left, #1e1b4b, #0f172a, #020617);
+            background: #030712;
             color: #f8fafc;
             padding: 40px 20px;
             display: flex;
             justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite alternate;
+        }
+        .glow-2 {
+            position: absolute;
+            bottom: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.35) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 10s ease-in-out infinite alternate-reverse;
         }
         .wrapper {
-            max-width: 1000px;
+            position: relative;
+            z-index: 10;
+            max-width: 1050px;
             width: 100%;
-            animation: fadeIn 0.8s ease-out;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .header {
             margin-bottom: 32px;
             text-align: center;
         }
         h2 {
-            font-size: 32px;
+            font-size: 34px;
             font-weight: 800;
-            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #818cf8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 8px;
         }
         p.subtitle {
             color: #94a3b8;
-            font-size: 15px;
+            font-size: 16px;
         }
         .search-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 24px;
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 28px;
             margin-bottom: 32px;
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(99, 102, 241, 0.15);
         }
         form {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
             align-items: end;
         }
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
         .form-group label {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         input {
             width: 100%;
-            padding: 12px 16px;
-            background: rgba(15, 23, 42, 0.6);
+            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.7);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
+            border-radius: 14px;
             color: white;
             font-size: 15px;
             transition: all 0.2s;
@@ -74,32 +103,33 @@
         input:focus {
             outline: none;
             border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
         }
         .btn-search {
-            padding: 14px 24px;
+            padding: 16px 28px;
             background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
             color: white;
             border: none;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 700;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
             cursor: pointer;
-            transition: all 0.25s;
-            box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.4);
-            height: 48px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 25px -4px rgba(99, 102, 241, 0.4), 0 0 20px rgba(99, 102, 241, 0.3);
+            height: 52px;
         }
         .btn-search:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px -4px rgba(99, 102, 241, 0.6);
+            box-shadow: 0 18px 35px -4px rgba(99, 102, 241, 0.6), 0 0 25px rgba(99, 102, 241, 0.5);
         }
         .table-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7);
             overflow-x: auto;
         }
         table {
@@ -117,8 +147,8 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
         td {
-            padding: 18px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             font-size: 15px;
         }
         tr:last-child td {
@@ -131,41 +161,49 @@
         .route-badge {
             display: inline-flex;
             align-items: center;
-            padding: 6px 12px;
-            background: rgba(99, 102, 241, 0.15);
-            color: #818cf8;
-            border-radius: 8px;
-            font-weight: 600;
+            padding: 8px 14px;
+            background: rgba(99, 102, 241, 0.18);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+            font-weight: 700;
             font-size: 14px;
         }
         .fare-amount {
             font-weight: 800;
             color: #4ade80;
-            font-size: 17px;
+            font-size: 18px;
         }
         .btn-select {
-            padding: 8px 18px;
+            padding: 10px 22px;
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
             text-decoration: none;
-            border-radius: 10px;
-            font-weight: 700;
+            border-radius: 12px;
+            font-weight: 800;
             font-size: 14px;
             display: inline-block;
             transition: all 0.25s;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
         }
         .btn-select:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.5);
+            box-shadow: 0 12px 22px rgba(16, 185, 129, 0.55);
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 40px); }
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
     <div class="wrapper">
         <div class="header">
             <h2>Find Your Bus</h2>
@@ -222,4 +260,5 @@
     </div>
 </body>
 </html>
+
 
